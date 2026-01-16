@@ -1,0 +1,14 @@
+cookie:
+  expiry_days: 30
+  key: ddos_detector_cookie_signature_key
+  name: ddos_detector_cookie
+credentials:
+  usernames:
+    admin:
+      email: admin@example.com
+      name: Admin User
+      password: admin_password
+    user1:
+      email: user1@example.com
+      name: Regular User
+      password: user1_password

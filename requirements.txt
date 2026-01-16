@@ -1,0 +1,17 @@
+# requirements.txt
+streamlit
+pandas
+scikit-learn
+joblib
+matplotlib
+seaborn
+plotly
+scapy
+bcrypt
+streamlit-authenticator
+pyyaml
+fpdf2
+# xgboost  # Опционально, если будете использовать
+# catboost # Опционально, если будете использовать
+fastapi 
+uvicorn

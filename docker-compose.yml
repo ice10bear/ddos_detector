@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  # UI (Streamlit)
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    ports:
+      - "8501:8501"  # Порт Streamlit
+    volumes:
+      # Пробрасываем папки данных, моделей, отчётов и истории для доступа внутри контейнера
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./reports:/app/reports
+      - ./history.db:/app/history.db  # Если БД хранится в файле
+    environment:
+      - PYTHONPATH=/app/src  # Убедимся, что Python может импортировать из src
+    depends_on:
+      - api  # UI может зависеть от API, если интегрирован
+    # command: streamlit run app.py --server.address 0.0.0.0 --server.port 8501 # Можно указать команду явно
+
+  # API (FastAPI)
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"  # Порт FastAPI
+    volumes:
+      # Пробрасываем папки данных, моделей, отчётов и истории для доступа внутри контейнера
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./reports:/app/reports
+      - ./history.db:/app/history.db  # Если БД хранится в файле
+    environment:
+      - PYTHONPATH=/app/src  # Убедимся, что Python может импортировать из src
+    # command: uvicorn api:app --host 0.0.0.0 --port 8000 # Можно указать команду явно
+
+# networks:
+#   default:
+#     driver: bridge
